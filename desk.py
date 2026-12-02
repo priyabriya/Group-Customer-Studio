@@ -1,0 +1,99 @@
+"""Private, local repair desk. Run python desk.py --help for commands."""
+import argparse
+import sqlite3
+from pathlib import Path
+
+STEPS = {
+    "Pending review": ("Accepted", "Declined"),
+    "Accepted": ("Completed",),
+    "Declined": (),
+    "Completed": (),
+}
+NEXT = {
+    "Pending review": "The shop will review the problem before agreeing to a repair.",
+    "Accepted": "The shop will take the job. Timing still needs to be arranged.",
+    "Declined": "The shop has closed this inquiry without taking the job.",
+    "Completed": "The repair is complete. This inquiry is closed.",
+}
+
+
+def connect(path):
+    db = sqlite3.connect(path)
+    db.row_factory = sqlite3.Row
+    db.execute("""CREATE TABLE IF NOT EXISTS inquiries (
+        id INTEGER PRIMARY KEY, rider TEXT NOT NULL, bike TEXT NOT NULL,
+        problem TEXT NOT NULL, day TEXT NOT NULL, status TEXT NOT NULL)""")
+    return db
+
+
+def create(db, rider, bike, problem, day=""):
+    rider, problem, day = rider.strip(), problem.strip(), day.strip()
+    if not rider or bike not in ("city", "road", "other"):
+        raise ValueError("Enter a synthetic rider label and choose city, road or other.")
+    if not 1 <= len(problem) <= 240 or len(day) > 40:
+        raise ValueError("Enter a problem of 1–240 characters and a preferred day of at most 40.")
+    with db:
+        row = db.execute("INSERT INTO inquiries VALUES(NULL, ?, ?, ?, ?, 'Pending review')",
+                         (rider, bike, problem, day))
+    return row.lastrowid
+
+
+def show(db, number):
+    row = db.execute("SELECT * FROM inquiries WHERE id=?", (number,)).fetchone()
+    if row is None:
+        raise ValueError("Inquiry does not exist.")
+    return row
+
+
+def decide(db, number, status):
+    with db:
+        old = show(db, number)["status"]
+        if status not in STEPS[old]:
+            raise ValueError(f"Cannot move from {old} to {status}.")
+        result = db.execute("UPDATE inquiries SET status=? WHERE id=? AND status=?",
+                            (status, number, old))
+        if result.rowcount != 1:
+            raise ValueError("This inquiry changed. Read it again before deciding.")
+
+
+def receipt(row):
+    return (f"BB-{row['id']:03} | {row['status']} | {row['rider']} | {row['bike']}\n"
+            f"{row['problem']}\nPreferred day (request only): {row['day'] or 'Unspecified'}\n"
+            f"{NEXT[row['status']]}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--db", type=Path, default=Path.home() / ".bench-bolt.sqlite3")
+    commands = parser.add_subparsers(dest="command", required=True)
+    intake = commands.add_parser("add")
+    for field in ("rider", "bike", "problem"):
+        intake.add_argument(field)
+    intake.add_argument("--day", default="")
+    commands.add_parser("queue")
+    commands.add_parser("show").add_argument("id", type=int)
+    update = commands.add_parser("decide")
+    update.add_argument("id", type=int)
+    update.add_argument("status", choices=["Accepted", "Declined", "Completed"])
+    args = parser.parse_args()
+    db = connect(args.db)
+    try:
+        if args.command == "queue":
+            rows = db.execute("SELECT * FROM inquiries ORDER BY id").fetchall()
+            print("\n\n".join(map(receipt, rows)) or "The queue is empty.")
+            return
+        if args.command == "add":
+            number = create(db, args.rider, args.bike, args.problem, args.day)
+        else:
+            number = args.id
+        if args.command == "decide":
+            decide(db, number, args.status)
+        print(receipt(show(db, number)))
+    except ValueError as err:
+        parser.exit(1, f"{err}\n")
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    main()
