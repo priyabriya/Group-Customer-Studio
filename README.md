@@ -3,6 +3,8 @@
 The public GitHub Pages preview is a static presentation. The working staff
 workflow is the local desk.py command-line application backed by SQLite.
 
+https://priyabriya.github.io/Group-Customer-Studio/record.html
+
 ## Reproducible setup
 
 Use Python 3.10 or later. From this directory, run:
