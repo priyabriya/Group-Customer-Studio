@@ -10,8 +10,8 @@ STEPS = {
     "Completed": (),
 }
 NEXT = {
-    "Pending review": "The shop will review the problem before agreeing to a repair.",
-    "Accepted": "The shop will take the job. Timing still needs to be arranged.",
+    "Pending review": "The shop will review your request. No appointment is confirmed.",
+    "Accepted": "The shop has accepted the repair. No appointment is confirmed; timing still needs to be arranged.",
     "Declined": "The shop has closed this inquiry without taking the job.",
     "Completed": "The repair is complete. This inquiry is closed.",
 }
@@ -28,10 +28,16 @@ def connect(path):
 
 def create(db, rider, bike, problem, day=""):
     rider, problem, day = rider.strip(), problem.strip(), day.strip()
-    if not rider or bike not in ("city", "road", "other"):
-        raise ValueError("Enter a synthetic rider label and choose city, road or other.")
-    if not 1 <= len(problem) <= 240 or len(day) > 40:
-        raise ValueError("Enter a problem of 1–240 characters and a preferred day of at most 40.")
+    if not rider:
+        raise ValueError("Rider label is required. Use a fictional name.")
+    if bike not in ("city", "road", "other"):
+        raise ValueError("Invalid bike type. Choose city, road or other.")
+    if not problem:
+        raise ValueError("Problem description is required.")
+    if len(problem) > 240:
+        raise ValueError("Problem description must not exceed 240 characters.")
+    if len(day) > 40:
+        raise ValueError("Preferred day must not exceed 40 characters.")
     with db:
         row = db.execute("INSERT INTO inquiries VALUES(NULL, ?, ?, ?, ?, 'Pending review')",
                          (rider, bike, problem, day))
