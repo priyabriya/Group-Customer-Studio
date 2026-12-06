@@ -6,7 +6,11 @@ Selected customer: Maya Chen in the [repair-shop scenario](scenarios/repair-shop
 
 **Pending agreement.** Team names, team-authored reason for the scope choice, approval of the four stories, protected finishing-week date and shared repository URL. At discovery, ask whether the receipt makes the next action clear.
 
-**Change request.** Not introduced. Resume with this file when the team confirms its first slice and requests the kit change.
+**Change request.** Implemented as a bounded boolean flag. A coordinator can set
+or clear Needs follow-up only while an inquiry is Pending review. It is not a
+status or an automatic message. The flag survives restart and remains visible
+but read-only after a decision. Automated evidence is in test_desk.py and
+test_receipt.py. Real peer review is still pending.
 
 **Evidence and acceptance.** See the [checks and open work](../record.html#checks). Customer acceptance, actual individual contributions and real peer issue/change/retest links are pending.
 

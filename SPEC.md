@@ -58,6 +58,12 @@ Acceptance criteria:
 - Pending review -> Declined
 - Completed and Declined are terminal states.
 
+## Bounded change
+
+The coordinator may set or clear a Needs follow-up boolean while an inquiry is
+Pending review. It is not a status and does not send a message. Once the inquiry
+is Accepted or Declined, the saved flag remains visible and cannot be edited.
+
 ## Technical Requirements
 - Python application for staff operations.
 - SQLite for persistent storage.
@@ -66,18 +72,20 @@ Acceptance criteria:
 - GitHub for issue tracking and code review.
 
 ## Testing
-Existing automated tests cover:
+Automated tests cover:
 - Input bounds and creation order.
 - Invalid inquiry creation.
 - Rejected status transitions.
 - Restart persistence and handoff.
+- Follow-up persistence and its read-only boundary after a decision.
 
 All four existing tests passed on December 6, 2026.
 
 ## Customer Feedback
 Simulated feedback identified possible confusion between a preferred repair day and a confirmed appointment.
 
-Proposed improvement: "Preferred day (request only)."
+Implemented improvements: "Preferred day (request only)" and the bounded
+Needs follow-up flag.
 
 Actual peer feedback, customer change requests and final customer acceptance are pending.
 

@@ -58,6 +58,15 @@ class DeskTest(unittest.TestCase):
         queue = self.desk("queue")
         self.assertLess(queue.index("BB-001"), queue.index("BB-002"))
 
+    def test_follow_up_survives_restart_and_locks_after_decision(self):
+        self.add()
+        flagged = self.desk("follow-up", "1", "on")
+        self.assertIn("Needs follow-up: yes", flagged)
+        self.assertIn("Needs follow-up: yes", self.desk("queue"))
+        self.desk("decide", "1", "Accepted")
+        self.desk("follow-up", "1", "off", ok=False)
+        self.assertIn("Needs follow-up: yes", self.desk("show", "1"))
+
 
 if __name__ == "__main__":
     unittest.main()

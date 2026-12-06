@@ -1,32 +1,37 @@
-# IS218 simulated-customer kit
+# Bench & Bolt repair desk
 
-Start with **AGENTS.md** in your own agent. This is a text-based role-play kit;
-there is no installed model, API key, automated grader or completed application.
+The public GitHub Pages preview is a static presentation. The working staff
+workflow is the local desk.py command-line application backed by SQLite.
 
-1. Keep this folder in your local team project as `customer-kit/`.
-2. Ask your agent: “Read customer-kit/AGENTS.md. Start customer mode and help us choose a scenario. Ask one question at a time.”
-3. Choose one scenario. Keep one shared `customer-kit/CUSTOMER-NOTES.md`; agree your decisions
-   as a team and link it from the spec. Do not create a separate customer per member.
-4. Say “Exit customer mode” to develop, then “Resume customer mode; read our notes”
-   for discovery, the change request or final acceptance.
+## Reproducible setup
 
-These files are reference material. You can read the full scenario; discovery is
-practice asking useful questions and clarifying choices, not guessing hidden facts.
-All customer names, needs, data and quotes are fictional. Label simulation in
-your portfolio. Keep all records synthetic; use no private or patient information.
+Use Python 3.10 or later. From this directory, run:
 
-Choose one file under `scenarios/`. Use that file's requirements, then agree
-three to five stories. Any language/framework is welcome. Build one real stored
-workflow; a static preview does not establish persistence or permissions.
+    py --version
+    py -m unittest -v
+    py desk.py --help
+    py desk.py --db bench-bolt.sqlite3 add Cedar city "Brake rubs" --day Friday
+    py desk.py --db bench-bolt.sqlite3 follow-up 1 on
+    py desk.py --db bench-bolt.sqlite3 queue
+    py desk.py --db bench-bolt.sqlite3 decide 1 Accepted
+    py desk.py --db bench-bolt.sqlite3 decide 1 Completed
 
-Real teammates must share meaningful design, development and QA work. A real
-classmate still reviews the product; the character cannot replace human feedback.
+The database file is local and synthetic. Delete bench-bolt.sqlite3 when you
+want a clean run. Needs follow-up is a boolean flag that can be changed only
+while an inquiry is Pending review. Its saved value remains visible after a
+decision.
 
-`FACILITATOR-CHECK.md` provides inspectable role-play paths and limitations.
-Rebuild the downloadable archive from the course repository with:
+The full test suite includes restart persistence, invalid input, rejected
+transitions, queue and receipt agreement, and the follow-up flag boundary.
 
-```sh
-python3 docs/public/kits/fde-customer/build_zip.py
-```
+## GitHub Pages
 
-It packages the kit files in a `customer-kit/` folder with stable ZIP timestamps.
+The Pages workflow publishes the static index.html and record.html files.
+It cannot run Python or SQLite. Use the local commands above for the stored
+workflow and the public site for the project explanation.
+
+## Customer kit
+
+Keep AGENTS.md, the selected scenario, and CUSTOMER-NOTES.md together as the
+shared fictional customer record. Real peer review is recorded separately from
+simulated customer feedback.

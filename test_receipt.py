@@ -1,5 +1,5 @@
 import unittest
-from desk import connect, create, show, decide, receipt
+from desk import connect, create, show, decide, receipt, set_follow_up
 
 
 class ReceiptTest(unittest.TestCase):
@@ -42,6 +42,17 @@ class ReceiptTest(unittest.TestCase):
         result = receipt(show(self.db, number))
         self.assertIn("Accepted", result)
         self.assertIn("No appointment is confirmed", result)
+
+    def test_follow_up_receipt(self):
+        number = create(self.db, "Rider A", "road", "Flat tire")
+        set_follow_up(self.db, number, True)
+        self.assertIn("Needs follow-up: yes", receipt(show(self.db, number)))
+
+    def test_follow_up_only_changes_while_pending(self):
+        number = create(self.db, "Rider A", "road", "Flat tire")
+        decide(self.db, number, "Accepted")
+        with self.assertRaisesRegex(ValueError, "only change while Pending"):
+            set_follow_up(self.db, number, True)
 
 
 if __name__ == "__main__":

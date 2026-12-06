@@ -22,7 +22,12 @@ def connect(path):
     db.row_factory = sqlite3.Row
     db.execute("""CREATE TABLE IF NOT EXISTS inquiries (
         id INTEGER PRIMARY KEY, rider TEXT NOT NULL, bike TEXT NOT NULL,
-        problem TEXT NOT NULL, day TEXT NOT NULL, status TEXT NOT NULL)""")
+        problem TEXT NOT NULL, day TEXT NOT NULL, status TEXT NOT NULL,
+        follow_up INTEGER NOT NULL DEFAULT 0)""")
+    columns = {row["name"] for row in db.execute("PRAGMA table_info(inquiries)")}
+    if "follow_up" not in columns:
+        db.execute("ALTER TABLE inquiries ADD COLUMN follow_up INTEGER NOT NULL DEFAULT 0")
+    db.commit()
     return db
 
 
@@ -39,8 +44,10 @@ def create(db, rider, bike, problem, day=""):
     if len(day) > 40:
         raise ValueError("Preferred day must not exceed 40 characters.")
     with db:
-        row = db.execute("INSERT INTO inquiries VALUES(NULL, ?, ?, ?, ?, 'Pending review')",
-                         (rider, bike, problem, day))
+        row = db.execute(
+            "INSERT INTO inquiries VALUES(NULL, ?, ?, ?, ?, 'Pending review', 0)",
+            (rider, bike, problem, day),
+        )
     return row.lastrowid
 
 
@@ -56,16 +63,36 @@ def decide(db, number, status):
         old = show(db, number)["status"]
         if status not in STEPS[old]:
             raise ValueError(f"Cannot move from {old} to {status}.")
-        result = db.execute("UPDATE inquiries SET status=? WHERE id=? AND status=?",
-                            (status, number, old))
+        result = db.execute(
+            "UPDATE inquiries SET status=? WHERE id=? AND status=?",
+            (status, number, old),
+        )
         if result.rowcount != 1:
             raise ValueError("This inquiry changed. Read it again before deciding.")
 
 
+def set_follow_up(db, number, enabled):
+    with db:
+        row = show(db, number)
+        if row["status"] != "Pending review":
+            raise ValueError("Needs follow-up can only change while Pending review.")
+        result = db.execute(
+            "UPDATE inquiries SET follow_up=? WHERE id=? AND status='Pending review'",
+            (int(enabled), number),
+        )
+        if result.rowcount != 1:
+            raise ValueError("This inquiry changed. Read it again before updating.")
+
+
 def receipt(row):
-    return (f"BB-{row['id']:03} | {row['status']} | {row['rider']} | {row['bike']}\n"
-            f"{row['problem']}\nPreferred day (request only): {row['day'] or 'Unspecified'}\n"
-            f"{NEXT[row['status']]}")
+    follow_up = "yes" if row["follow_up"] else "no"
+    return (
+        f"BB-{row['id']:03} | {row['status']} | {row['rider']} | {row['bike']}\n"
+        f"{row['problem']}\n"
+        f"Preferred day (request only): {row['day'] or 'Unspecified'}\n"
+        f"Needs follow-up: {follow_up}\n"
+        f"{NEXT[row['status']]}"
+    )
 
 
 def main():
@@ -81,6 +108,9 @@ def main():
     update = commands.add_parser("decide")
     update.add_argument("id", type=int)
     update.add_argument("status", choices=["Accepted", "Declined", "Completed"])
+    follow_up = commands.add_parser("follow-up")
+    follow_up.add_argument("id", type=int)
+    follow_up.add_argument("value", choices=["on", "off"])
     args = parser.parse_args()
     db = connect(args.db)
     try:
@@ -95,12 +125,13 @@ def main():
             print("=" * 40)
             print("\n\n".join(map(receipt, rows)) or "The queue is empty.")
             return
+        number = args.id if args.command in ("show", "decide", "follow-up") else None
         if args.command == "add":
             number = create(db, args.rider, args.bike, args.problem, args.day)
-        else:
-            number = args.id
-        if args.command == "decide":
+        elif args.command == "decide":
             decide(db, number, args.status)
+        elif args.command == "follow-up":
+            set_follow_up(db, number, args.value == "on")
         print(receipt(show(db, number)))
     except ValueError as err:
         parser.exit(1, f"{err}\n")
