@@ -69,6 +69,7 @@ is Accepted or Declined, the saved flag remains visible and cannot be edited.
 - SQLite for persistent storage.
 - Automated tests using unittest.
 - Static HTML and CSS website for project presentation.
+- Interactive browser preview for trying the workflow on synthetic localStorage data.
 - GitHub for issue tracking and code review.
 
 ## Testing

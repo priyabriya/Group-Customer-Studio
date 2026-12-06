@@ -28,9 +28,11 @@ transitions, queue and receipt agreement, and the follow-up flag boundary.
 
 ## GitHub Pages
 
-The Pages workflow publishes the static index.html and record.html files.
+The Pages workflow publishes the static index.html, app.html, and record.html files.
 It cannot run Python or SQLite. Use the local commands above for the stored
-workflow and the public site for the project explanation.
+workflow and open app.html for the browser preview. The browser preview uses
+localStorage so a reviewer can create tickets, change allowed statuses, and
+test the follow-up flag without a server.
 
 ## Customer kit
 

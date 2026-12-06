@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive browser preview of the Bench & Bolt repair desk.">
+  <title>Repair desk · Bench &amp; Bolt</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#desk">Skip to repair desk</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Bench and Bolt home">
+      <span class="brand-mark" aria-hidden="true">B<span>&amp;</span>B</span>
+      <span><strong>Bench &amp; Bolt</strong><small>repair desk</small></span>
+    </a>
+    <nav aria-label="Site navigation">
+      <a href="index.html">Service board</a>
+      <a href="record.html">Project record</a>
+    </nav>
+  </header>
+  <main id="desk">
+    <section class="hero" data-enter>
+      <div>
+        <p class="eyebrow">BROWSER PREVIEW · YOUR TICKETS STAY IN THIS BROWSER</p>
+        <h1>Keep the queue<br><span>moving.</span></h1>
+        <p class="hero-copy">Capture a walk-in, flag the questions that need a follow-up, and move each repair through an honest status.</p>
+      </div>
+      <div class="hero-doodle" aria-hidden="true"><span class="sun">✦</span><div class="bike">🚲</div><span class="burst">RING<br>RING!</span></div>
+    </section>
+    <div class="desk-grid">
+      <section class="panel intake-panel" aria-labelledby="intake-title">
+        <div class="panel-kicker">01 · NEW TICKET</div>
+        <h2 id="intake-title">Put it on the bench.</h2>
+        <p class="panel-intro">Use a fictional rider label. A preferred day is always a request, never a booking.</p>
+        <form id="intake-form" novalidate>
+          <label for="rider">Rider label <span>*</span></label>
+          <input id="rider" name="rider" required maxlength="60" placeholder="Cedar">
+          <label for="bike">Bike type <span>*</span></label>
+          <select id="bike" name="bike" required><option value="">Choose one…</option><option value="city">City</option><option value="road">Road</option><option value="other">Other</option></select>
+          <label for="problem">What needs attention? <span>*</span></label>
+          <textarea id="problem" name="problem" required maxlength="240" rows="4" placeholder="The rear brake rubs once per wheel turn."></textarea>
+          <div class="field-row"><div><label for="day">Preferred day</label><input id="day" name="day" maxlength="40" placeholder="Friday"></div><p class="field-note">Request only</p></div>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Add to queue <span aria-hidden="true">→</span></button>
+        </form>
+        <button class="reset-link" id="reset-demo" type="button">Reset sample tickets</button>
+      </section>
+      <section class="queue-panel" aria-labelledby="queue-title">
+        <div class="queue-heading"><div><div class="panel-kicker">02 · COORDINATOR VIEW</div><h2 id="queue-title">Repair queue <span id="queue-count">0</span></h2></div><div class="legend" aria-label="Status legend"><span class="dot dot-pending"></span>pending <span class="dot dot-accepted"></span>accepted <span class="dot dot-done"></span>closed</div></div>
+        <p class="screen-reader" id="queue-status" aria-live="polite"></p>
+        <div id="queue" class="queue" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <footer><span>Bench &amp; Bolt · interactive work in progress</span><a href="record.html#checks">See the checks →</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
