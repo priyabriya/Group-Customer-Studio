@@ -20,33 +20,37 @@ class DeskTest(unittest.TestCase):
     def add(self):
         return self.desk("add", "Cedar", "city", "Brake rubs", "--day", "Friday")
 
+    def queue_body(self):
+        output = self.desk("queue")
+        return output.split("=" * 40 + "\n", 2)[2]
+
     def test_restart_and_handoff(self):
         receipt = self.add()
         for value in ["BB-001", "Pending review", "Cedar", "city", "Brake rubs", "Friday"]:
             self.assertIn(value, receipt)
-        self.assertEqual(receipt, self.desk("queue"))
+        self.assertEqual(receipt, self.queue_body())
         self.assertEqual(receipt, self.desk("show", "1"))
         for status in ["Accepted", "Completed"]:
             updated = self.desk("decide", "1", status)
             self.assertIn(status, updated)
-            self.assertEqual(updated, self.desk("queue"))
+            self.assertEqual(updated, self.queue_body())
         self.desk("decide", "1", "Declined", ok=False)
         self.assertEqual(updated, self.desk("show", "1"))
 
     def test_rejected_transitions(self):
         initial = self.add()
         self.desk("decide", "1", "Completed", ok=False)
-        self.assertEqual(initial, self.desk("queue"))
+        self.assertEqual(initial, self.queue_body())
         declined = self.desk("decide", "1", "Declined")
         self.desk("decide", "1", "Accepted", ok=False)
-        self.assertEqual(declined, self.desk("queue"))
+        self.assertEqual(declined, self.queue_body())
 
     def test_invalid_creates_nothing(self):
         for rider, bike, problem, day in [(" ", "city", "Rub", ""), ("A", "city", " ", ""),
                                           ("A", "road", "x"*241, ""), ("A", "cargo", "Rub", ""),
                                           ("A", "other", "Rub", "x"*41)]:
             self.desk("add", rider, bike, problem, "--day", day, ok=False)
-        self.assertEqual(self.desk("queue").strip(), "The queue is empty.")
+        self.assertEqual(self.queue_body().strip(), "The queue is empty.")
 
     def test_bounds_and_order(self):
         self.desk("add", "Ash", "other", "x"*240, "--day", "x"*40)
