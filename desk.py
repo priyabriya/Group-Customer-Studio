@@ -86,6 +86,13 @@ def main():
     try:
         if args.command == "queue":
             rows = db.execute("SELECT * FROM inquiries ORDER BY id").fetchall()
+            print("BENCH & BOLT - REPAIR QUEUE")
+            print("=" * 40)
+            print(f"Total inquiries: {len(rows)}")
+            for status in STEPS:
+                count = sum(row["status"] == status for row in rows)
+                print(f"{status}: {count}")
+            print("=" * 40)
             print("\n\n".join(map(receipt, rows)) or "The queue is empty.")
             return
         if args.command == "add":
