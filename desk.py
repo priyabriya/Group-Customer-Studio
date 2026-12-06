@@ -10,7 +10,7 @@ STEPS = {
     "Completed": (),
 }
 NEXT = {
-    "Pending review": "The shop will review your request. No appointment is confirmed.",
+    "Pending review": "The shop will review your request. No appointment is confirmed. Check with the shop before bringing in your bicycle.",
     "Accepted": "The shop has accepted the repair. No appointment is confirmed; timing still needs to be arranged.",
     "Declined": "The shop has closed this inquiry without taking the job.",
     "Completed": "The repair is complete. This inquiry is closed.",
