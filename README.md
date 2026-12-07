@@ -39,3 +39,9 @@ test the follow-up flag without a server.
 Keep AGENTS.md, the selected scenario, and CUSTOMER-NOTES.md together as the
 shared fictional customer record. Real peer review is recorded separately from
 simulated customer feedback.
+
+## Final demonstration
+
+See [DEMO.md](DEMO.md) for the demonstration sequence,
+business rules, automated verification results and
+collaboration evidence.
