@@ -28,11 +28,15 @@ transitions, queue and receipt agreement, and the follow-up flag boundary.
 
 ## GitHub Pages
 
-The Pages workflow publishes the static index.html, app.html, and record.html files.
+The Pages workflow publishes the static index.html, app.html, admin.html, and record.html files.
 It cannot run Python or SQLite. Use the local commands above for the stored
-workflow and open app.html for the browser preview. The browser preview uses
-localStorage so a reviewer can create tickets, change allowed statuses, and
-test the follow-up flag without a server.
+workflow. Open app.html for the customer portal: a customer must sign in before
+the New Ticket form unlocks, and customers only see their own requests. Open
+admin.html for the private coordinator view. This static prototype uses
+admin/admin for the coordinator login; the browser-only login is a demo gate,
+not production authentication. The shared ticket store uses localStorage so a
+reviewer can create tickets, change allowed statuses, and test the follow-up
+flag without a server.
 
 ## Customer kit
 
@@ -40,8 +44,3 @@ Keep AGENTS.md, the selected scenario, and CUSTOMER-NOTES.md together as the
 shared fictional customer record. Real peer review is recorded separately from
 simulated customer feedback.
 
-## Final demonstration
-
-See [DEMO.md](DEMO.md) for the demonstration sequence,
-business rules, automated verification results and
-collaboration evidence.
