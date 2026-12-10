@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Private coordinator view for the Bench and Bolt repair desk.">
+  <title>Coordinator desk - Bench and Bolt</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .button-secondary{width:100%;background:var(--yellow);color:var(--ink);box-shadow:3px 4px 0 var(--ink);margin-top:18px}.account-bar{display:flex;justify-content:space-between;gap:12px;margin:18px 0;padding:11px 12px;background:#fffef9;border:2px dashed var(--ink);font-size:13px}.login-note{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#desk">Skip to coordinator desk</a>
+  <header class="topbar"><a class="brand" href="index.html" aria-label="Bench and Bolt home"><span class="brand-mark" aria-hidden="true">B<span>&amp;</span>B</span><span><strong>Bench &amp; Bolt</strong><small>coordinator desk</small></span></a><nav aria-label="Site navigation"><a href="index.html">Service board</a><a href="app.html">Customer portal</a><a href="record.html">Project record</a></nav></header>
+  <main id="desk" data-view="admin">
+    <section class="hero" data-enter><div><p class="eyebrow">PRIVATE WORKSPACE - COORDINATOR ONLY</p><h1>Keep the queue<br><span>honest.</span></h1><p class="hero-copy">Review new repair requests, flag follow-ups, and move accepted work to completed.</p></div><div class="hero-doodle" aria-hidden="true"><span class="sun">✦</span><div class="bike">🚲</div><span class="burst">CHECK<br>CHECK!</span></div></section>
+    <div class="desk-grid">
+      <section class="panel intake-panel" aria-labelledby="login-title"><div class="panel-kicker">01 - COORDINATOR LOGIN</div><h2 id="login-title">Unlock the desk.</h2><p class="panel-intro">Customers use the separate portal to send requests.</p>
+        <form id="auth-form" novalidate><label for="auth-username">Username <span>*</span></label><input id="auth-username" name="username" required autocomplete="username" placeholder="admin"><label for="auth-password">Password <span>*</span></label><input id="auth-password" name="password" type="password" required autocomplete="current-password" placeholder="password"><p class="form-error" id="auth-error" role="alert" aria-live="polite"></p><button class="button button-secondary" type="submit">Open coordinator view <span aria-hidden="true">-&gt;</span></button></form>
+        <div class="account-bar" id="account-bar" hidden><span>Signed in as <strong id="account-name"></strong></span><button class="reset-link" id="logout" type="button">Log out</button></div><p class="login-note">Prototype credentials: <strong>admin</strong> / <strong>admin</strong></p>
+      </section>
+      <section class="queue-panel" aria-labelledby="queue-title"><div class="queue-heading"><div><div class="panel-kicker">02 - PRIVATE QUEUE</div><h2 id="queue-title">All repair tickets <span id="queue-count">0</span></h2></div><div class="legend" aria-label="Status legend"><span class="dot dot-pending"></span>pending <span class="dot dot-accepted"></span>accepted <span class="dot dot-done"></span>closed</div></div><p class="screen-reader" id="queue-status" aria-live="polite"></p><div id="queue" class="queue" aria-live="polite"></div></section>
+    </div>
+  </main>
+  <footer><span>Bench &amp; Bolt - coordinator work in progress</span><a href="record.html#checks">See the checks -&gt;</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
