@@ -7,7 +7,7 @@
   <title>Repair desk · Bench &amp; Bolt</title>
   <link rel="stylesheet" href="app.css">
   <style>
-    fieldset{border:0;padding:0;margin:22px 0 0}legend{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:4px}fieldset:disabled{opacity:.58}.button-secondary{width:100%;background:var(--yellow);color:var(--ink);box-shadow:3px 4px 0 var(--ink);margin-top:18px}.account-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;padding:11px 12px;background:#fffef9;border:2px dashed var(--ink);font-size:13px}.account-bar .reset-link{padding:0}.login-note{font-size:12px;color:var(--muted);line-height:1.5}
+    fieldset{border:0;padding:0;margin:22px 0 0}legend{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:4px}fieldset:disabled{opacity:.58}.form-heading{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin:20px 0 4px}.button-secondary{width:100%;background:var(--yellow);color:var(--ink);box-shadow:3px 4px 0 var(--ink);margin-top:18px}.account-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;padding:11px 12px;background:#fffef9;border:2px dashed var(--ink);font-size:13px}.account-bar .reset-link{padding:0}.login-note{font-size:12px;color:var(--muted);line-height:1.5}
   </style>
 </head>
 <body>
@@ -36,7 +36,17 @@
         <div class="panel-kicker">01 · CUSTOMER ACCOUNT</div>
         <h2 id="intake-title">Sign in, then tell us.</h2>
         <p class="panel-intro">Log in before sending a repair request. Your requests stay attached to this browser account.</p>
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="form-heading">New customer account</div>
+          <label for="register-username">Choose a username <span>*</span></label>
+          <input id="register-username" name="username" required autocomplete="username" placeholder="rider-name">
+          <label for="register-password">Create a password <span>*</span></label>
+          <input id="register-password" name="password" type="password" minlength="12" required autocomplete="new-password" placeholder="12 characters minimum">
+          <p class="form-error" id="register-error" role="alert" aria-live="polite"></p>
+          <button class="button button-secondary" type="submit">Create account <span aria-hidden="true">→</span></button>
+        </form>
         <form id="auth-form" class="auth-form" novalidate>
+          <div class="form-heading">Already have an account?</div>
           <label for="auth-username">Username <span>*</span></label>
           <input id="auth-username" name="username" required autocomplete="username" placeholder="rider-name">
           <label for="auth-password">Password <span>*</span></label>
