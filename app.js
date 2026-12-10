@@ -1,5 +1,6 @@
 const STORAGE_KEY = "bench-bolt-browser-preview-v1";
 const SESSION_KEY = "bench-bolt-session-v1";
+const ACCOUNTS_KEY = "bench-bolt-customer-accounts-v1";
 const seed = [
   {id: 1, rider: "Cedar", bike: "city", problem: "Rear brake rubs once per wheel turn.", day: "Friday", status: "Pending review", followUp: true, owner: "sample"},
   {id: 2, rider: "Maple", bike: "road", problem: "The chain skips when I climb.", day: "", status: "Accepted", followUp: false, owner: "sample"},
@@ -9,12 +10,15 @@ const transitions = {"Pending review": ["Accepted", "Declined"], Accepted: ["Com
 const nextStep = {"Pending review": "The shop is reviewing this request.", Accepted: "The shop accepted this request. Timing still needs to be arranged.", Declined: "The shop closed this inquiry without taking the job.", Completed: "The repair is complete. This inquiry is closed."};
 const view = document.querySelector("main")?.dataset.view || "customer";
 let tickets = loadTickets();
+let accounts = loadAccounts();
 let currentUser = loadSession();
 const queue = document.querySelector("#queue");
 const count = document.querySelector("#queue-count");
 const statusMessage = document.querySelector("#queue-status");
 const authForm = document.querySelector("#auth-form");
 const authError = document.querySelector("#auth-error");
+const registerForm = document.querySelector("#register-form");
+const registerError = document.querySelector("#register-error");
 const intakeForm = document.querySelector("#intake-form");
 const ticketFields = document.querySelector("#ticket-fields");
 const formError = document.querySelector("#form-error");
@@ -24,7 +28,9 @@ function loadTickets() {
   catch { return structuredClone(seed); }
 }
 function loadSession() { try { return JSON.parse(sessionStorage.getItem(SESSION_KEY)) || null; } catch { return null; } }
+function loadAccounts() { try { const saved = JSON.parse(localStorage.getItem(ACCOUNTS_KEY)); return Array.isArray(saved) ? saved : []; } catch { return []; } }
 function saveTickets() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets)); }
+function saveAccounts() { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); }
 function announce(message) { if (statusMessage) statusMessage.textContent = message; }
 function escapeHtml(value) { return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"}[char])); }
 function visibleTickets() { return view === "admin" ? (currentUser?.role === "admin" ? tickets : []) : tickets.filter(ticket => currentUser && currentUser.role === "customer" && ticket.owner === currentUser.username); }
@@ -43,14 +49,28 @@ function render() {
 function updateAccountUI() {
   const accountBar = document.querySelector("#account-bar");
   const accountName = document.querySelector("#account-name");
+  const register = document.querySelector("#register-form");
   if (!authForm) return;
   const loggedIn = view === "admin" ? currentUser?.role === "admin" : currentUser?.role === "customer";
   authForm.hidden = Boolean(loggedIn);
+  if (register) register.hidden = Boolean(loggedIn);
   if (ticketFields) ticketFields.disabled = !loggedIn;
   if (accountBar) accountBar.hidden = !loggedIn;
   if (accountName) accountName.textContent = loggedIn ? currentUser.username : "";
   render();
 }
+
+registerForm?.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(registerForm);
+  const username = String(data.get("username") || "").trim();
+  const password = String(data.get("password") || "");
+  if (!username) { registerError.textContent = "Choose a username first."; return; }
+  if (password.length < 12) { registerError.textContent = "Your password must be at least 12 characters."; return; }
+  if (accounts.some(account => account.username.toLowerCase() === username.toLowerCase())) { registerError.textContent = "That account already exists. Log in below instead."; return; }
+  accounts.push({username, password});
+  saveAccounts(); registerForm.reset(); registerError.textContent = "Account created. You can log in below.";
+});
 
 authForm?.addEventListener("submit", event => {
   event.preventDefault();
@@ -59,6 +79,11 @@ authForm?.addEventListener("submit", event => {
   const password = String(data.get("password") || "");
   if (!username || !password) { authError.textContent = "Enter both a username and password."; return; }
   if (view === "admin" && (username !== "admin" || password !== "admin")) { authError.textContent = "Coordinator login is admin / admin for this prototype."; return; }
+  if (view === "customer") {
+    const account = accounts.find(item => item.username.toLowerCase() === username.toLowerCase());
+    if (!account) { authError.textContent = "Create a customer account first, then log in."; return; }
+    if (account.password !== password) { authError.textContent = "That password does not match this account."; return; }
+  }
   currentUser = {username, role: view === "admin" ? "admin" : "customer"};
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
   authForm.reset(); authError.textContent = ""; updateAccountUI();
