@@ -6,6 +6,9 @@
   <meta name="description" content="Interactive browser preview of the Bench & Bolt repair desk.">
   <title>Repair desk · Bench &amp; Bolt</title>
   <link rel="stylesheet" href="app.css">
+  <style>
+    fieldset{border:0;padding:0;margin:22px 0 0}legend{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:4px}fieldset:disabled{opacity:.58}.button-secondary{width:100%;background:var(--yellow);color:var(--ink);box-shadow:3px 4px 0 var(--ink);margin-top:18px}.account-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;padding:11px 12px;background:#fffef9;border:2px dashed var(--ink);font-size:13px}.account-bar .reset-link{padding:0}.login-note{font-size:12px;color:var(--muted);line-height:1.5}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#desk">Skip to repair desk</a>
@@ -19,19 +22,7 @@
       <a href="record.html">Project record</a>
     </nav>
   </header>
-  <main id="desk">
-<section aria-label="Repair desk instructions"
-         style="padding: 16px; margin: 16px 0;">
-  <h2>Before creating an inquiry</h2>
-  <p><strong>Appointment status:</strong>
-  A preferred repair day is a request only,
-  not a confirmed appointment.</p>
-  <p><strong>Needs follow-up:</strong>
-  Use this flag when additional information
-  is required. It can only be changed while
-  an inquiry is Pending review.</p>
-</section>
-
+  <main id="desk" data-view="customer">
     <section class="hero" data-enter>
       <div>
         <p class="eyebrow">BROWSER PREVIEW · YOUR TICKETS STAY IN THIS BROWSER</p>
@@ -42,10 +33,21 @@
     </section>
     <div class="desk-grid">
       <section class="panel intake-panel" aria-labelledby="intake-title">
-        <div class="panel-kicker">01 · NEW TICKET</div>
-        <h2 id="intake-title">Put it on the bench.</h2>
-        <p class="panel-intro">Use a fictional rider label. A preferred day is always a request, never a booking.</p>
+        <div class="panel-kicker">01 · CUSTOMER ACCOUNT</div>
+        <h2 id="intake-title">Sign in, then tell us.</h2>
+        <p class="panel-intro">Log in before sending a repair request. Your requests stay attached to this browser account.</p>
+        <form id="auth-form" class="auth-form" novalidate>
+          <label for="auth-username">Username <span>*</span></label>
+          <input id="auth-username" name="username" required autocomplete="username" placeholder="rider-name">
+          <label for="auth-password">Password <span>*</span></label>
+          <input id="auth-password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+          <p class="form-error" id="auth-error" role="alert" aria-live="polite"></p>
+          <button class="button button-secondary" type="submit">Log in <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="account-bar" id="account-bar" hidden><span>Signed in as <strong id="account-name"></strong></span><button class="reset-link" id="logout" type="button">Log out</button></div>
         <form id="intake-form" novalidate>
+          <fieldset id="ticket-fields" disabled>
+          <legend>New ticket</legend>
           <label for="rider">Rider label <span>*</span></label>
           <input id="rider" name="rider" required maxlength="60" placeholder="Cedar">
           <label for="bike">Bike type <span>*</span></label>
@@ -55,11 +57,11 @@
           <div class="field-row"><div><label for="day">Preferred day</label><input id="day" name="day" maxlength="40" placeholder="Friday"></div><p class="field-note">Request only</p></div>
           <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
           <button class="button button-primary" type="submit">Add to queue <span aria-hidden="true">→</span></button>
+          </fieldset>
         </form>
-        <button class="reset-link" id="reset-demo" type="button">Reset sample tickets</button>
       </section>
       <section class="queue-panel" aria-labelledby="queue-title">
-        <div class="queue-heading"><div><div class="panel-kicker">02 · COORDINATOR VIEW</div><h2 id="queue-title">Repair queue <span id="queue-count">0</span></h2></div><div class="legend" aria-label="Status legend"><span class="dot dot-pending"></span>pending <span class="dot dot-accepted"></span>accepted <span class="dot dot-done"></span>closed</div></div>
+        <div class="queue-heading"><div><div class="panel-kicker">02 · CUSTOMER VIEW</div><h2 id="queue-title">Your requests <span id="queue-count">0</span></h2></div><div class="legend" aria-label="Status legend"><span class="dot dot-pending"></span>pending <span class="dot dot-accepted"></span>accepted <span class="dot dot-done"></span>closed</div></div>
         <p class="screen-reader" id="queue-status" aria-live="polite"></p>
         <div id="queue" class="queue" aria-live="polite"></div>
       </section>
@@ -69,3 +71,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+
