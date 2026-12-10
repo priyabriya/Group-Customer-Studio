@@ -5,9 +5,6 @@ workflow is the local desk.py command-line application backed by SQLite.
 
 https://priyabriya.github.io/Group-Customer-Studio/record.html
 
-https://priyabriya.github.io/Group-Customer-Studio/app.html
-https://priyabriya.github.io/Group-Customer-Studio/admin.html
-
 ## Reproducible setup
 
 Use Python 3.10 or later. From this directory, run:
@@ -33,8 +30,10 @@ transitions, queue and receipt agreement, and the follow-up flag boundary.
 
 The Pages workflow publishes the static index.html, app.html, admin.html, and record.html files.
 It cannot run Python or SQLite. Use the local commands above for the stored
-workflow. Open app.html for the customer portal: a customer must sign in before
-the New Ticket form unlocks, and customers only see their own requests. Open
+workflow. Open app.html for the customer portal: a customer must create an
+account with a 12-character minimum password, then sign in before the New
+Ticket form unlocks. Duplicate usernames are rejected, and customers only see
+their own requests. Open
 admin.html for the private coordinator view. This static prototype uses
 admin/admin for the coordinator login; the browser-only login is a demo gate,
 not production authentication. The shared ticket store uses localStorage so a
@@ -47,13 +46,3 @@ Keep AGENTS.md, the selected scenario, and CUSTOMER-NOTES.md together as the
 shared fictional customer record. Real peer review is recorded separately from
 simulated customer feedback.
 
-
-## Live Project and Documentation
-
-- [Bench & Bolt website](https://priyabriya.github.io/Group-Customer-Studio/)
-- [Interactive repair desk](https://priyabriya.github.io/Group-Customer-Studio/app.html)
-- [Project development record](https://priyabriya.github.io/Group-Customer-Studio/record.html)
-- [Riya Menon — Portfolio case study](https://rm996.github.io/is218-portfolio/projects/group.html)
-
-The browser demonstration uses local storage.
-The Python application uses SQLite for persistent repair records.
