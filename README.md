@@ -5,6 +5,10 @@ workflow is the local desk.py command-line application backed by SQLite.
 
 https://priyabriya.github.io/Group-Customer-Studio/record.html
 
+https://priyabriya.github.io/Group-Customer-Studio/admin.html
+
+https://priyabriya.github.io/Group-Customer-Studio/app.html
+
 ## Reproducible setup
 
 Use Python 3.10 or later. From this directory, run:
