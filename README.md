@@ -26,6 +26,26 @@ decision.
 The full test suite includes restart persistence, invalid input, rejected
 transitions, queue and receipt agreement, and the follow-up flag boundary.
 
+## What we worked on
+
+### Priya
+- Created the initial customer kit, desk.py workflow, tests, documentation, static service board, and project record.
+- Added the GitHub Pages deployment workflow.
+- Added workflow evidence, follow-up flag behavior, checks, and customer-facing documentation.
+- Built the interactive browser repair desk with local ticket storage and status controls.
+- Removed the “On the bench” build-note card.
+- Added the customer portal login, private coordinator workspace, ticket ownership, and admin status controls.
+- Added customer account registration, duplicate-username checks, and the 12-character password requirement.
+
+### Riya
+- Created the initial customer kit, desk.py workflow, tests, documentation, static service board, and project record.
+- Added the GitHub Pages deployment workflow.
+- Added workflow evidence, follow-up flag behavior, checks, and customer-facing documentation.
+- Built the interactive browser repair desk with local ticket storage and status controls.
+- Removed the “On the bench” build-note card.
+- Added the customer portal login, private coordinator workspace, ticket ownership, and admin status controls.
+- Added customer account registration, duplicate-username checks, and the 12-character password requirement.
+
 ## GitHub Pages
 
 The Pages workflow publishes the static index.html, app.html, admin.html, and record.html files.
