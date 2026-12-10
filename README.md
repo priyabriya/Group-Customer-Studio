@@ -46,3 +46,13 @@ Keep AGENTS.md, the selected scenario, and CUSTOMER-NOTES.md together as the
 shared fictional customer record. Real peer review is recorded separately from
 simulated customer feedback.
 
+
+## Live Project and Documentation
+
+- [Bench & Bolt website](https://priyabriya.github.io/Group-Customer-Studio/)
+- [Interactive repair desk](https://priyabriya.github.io/Group-Customer-Studio/app.html)
+- [Project development record](https://priyabriya.github.io/Group-Customer-Studio/record.html)
+- [Riya Menon — Portfolio case study](https://rm996.github.io/is218-portfolio/projects/group.html)
+
+The browser demonstration uses local storage.
+The Python application uses SQLite for persistent repair records.
