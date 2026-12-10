@@ -1,14 +1,33 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Service board · Bench &amp; Bolt</title><link rel="stylesheet" href="style.css">
-<header><div class="bar"><strong>Bench <i>&amp;</i> Bolt</strong><nav aria-label="Main"><a href="index.html" aria-current="page">Service board</a><a href="app.html">Interactive desk ↗</a><a href="record.html">Project record ↗</a></nav></div></header>
-<main><div class="eyebrow">WORKSHOP / INTAKE DESK</div><h1>Service board<span>.</span></h1>
-<p class="intro">A walk-in repair queue for the neighborhood bike shop.</p>
-<div class="layout"><section><div class="sectionhead"><h2>Repair inquiries</h2><span class="tag">Sample queue</span></div>
-<p class="hint">Open a ticket to see the rider’s request and the shop’s next step.</p>
-<details open><summary><small>BB–001 · CITY</small><b>Rear brake rubs</b><em>Pending review</em></summary><div class="detail"><p>“The rear brake rubs once per wheel turn.”</p><dl><dt>Rider label</dt><dd>Cedar</dd><dt>Preferred day</dt><dd>Friday · requested only</dd><dt>Follow-up</dt><dd><strong>Needs follow-up</strong></dd></dl><p><strong>Next step</strong> &nbsp;The shop reviews the problem before agreeing to a repair.</p></div></details>
-<details><summary><small>BB–002 · ROAD</small><b>Shifting skips under load</b><em class="accepted">Accepted</em></summary><div class="detail"><p>“The chain skips when I climb.”</p><dl><dt>Rider label</dt><dd>Maple</dd><dt>Preferred day</dt><dd>Unspecified</dd></dl><p><strong>Next step</strong> &nbsp;The shop will take the job. Timing still needs to be arranged.</p></div></details>
-<details><summary><small>BB–003 · OTHER</small><b>Loose basket mount</b><em class="closed">Completed</em></summary><div class="detail"><p>“The front basket rattles on bumps.”</p><dl><dt>Rider label</dt><dd>Elm</dd><dt>Preferred day</dt><dd>Unspecified</dd></dl><p><strong>Next step</strong> &nbsp;The repair is complete. This inquiry is closed.</p></div></details></section>
-</div></main>
-<footer>Bench &amp; Bolt <span>IS218 · Working prototype</span></footer></html>
-
+<html lang="en" data-type="software" data-radius="round">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose your Bench and Bolt repair desk.">
+  <title>Bench &amp; Bolt · Choose your desk</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .role-wrap{max-width:900px;margin:0 auto;padding:70px 0 80px}.role-hero{background:var(--blue);border:3px solid var(--ink);border-radius:34px 24px 38px 26px;box-shadow:var(--shadow);padding:52px 7%;position:relative;overflow:hidden}.role-hero:after{content:"";position:absolute;width:230px;height:230px;right:-55px;bottom:-105px;border:3px solid var(--ink);border-radius:50%;background:var(--yellow)}.role-hero h1{font-family:Georgia,serif;font-size:clamp(48px,8vw,86px);line-height:.94;letter-spacing:-.06em;margin:0 0 18px}.role-hero h1 span{color:var(--coral);text-shadow:2px 2px 0 var(--ink)}.role-hero p{max-width:530px;font-size:18px;line-height:1.5;margin:0;position:relative;z-index:1}.role-hero .hero-doodle{position:absolute;right:8%;top:42px;transform:scale(.7);transform-origin:top right}.role-choice{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:42px}.role-card{display:flex;flex-direction:column;justify-content:space-between;min-height:250px;padding:26px;background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:4px 5px 0 var(--ink);transition:transform .16s}.role-card:hover{transform:translateY(-4px)}.role-card:nth-child(2){background:var(--cream);border-radius:14px 24px 18px 28px}.role-card h2{font-family:Georgia,serif;font-size:32px;letter-spacing:-.04em;margin:0 0 10px}.role-card p{color:var(--muted);line-height:1.45;margin:0 0 22px}.role-card a{align-self:flex-start;background:var(--coral);border:3px solid var(--ink);border-radius:11px;box-shadow:3px 4px 0 var(--ink);padding:12px 15px;text-decoration:none;font-weight:900}.role-card:nth-child(2) a{background:var(--yellow)}.role-card a:hover{transform:translateY(-2px)}.role-note{text-align:center;color:var(--muted);font-size:12px;margin:28px 0 0}@media(max-width:700px){.role-wrap{padding:38px 0 52px}.role-hero{padding:36px 25px;min-height:390px}.role-hero .hero-doodle{right:8px;top:auto;bottom:-18px;transform:scale(.58)}.role-choice{grid-template-columns:1fr;margin-top:34px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Bench and Bolt home"><span class="brand-mark" aria-hidden="true">B<span>&amp;</span>B</span><span><strong>Bench &amp; Bolt</strong><small>repair desk</small></span></a>
+    <nav aria-label="Site navigation"><a href="record.html">Project record</a></nav>
+  </header>
+  <main class="role-wrap">
+    <section class="role-hero" data-enter>
+      <div class="eyebrow">NEIGHBORHOOD BIKE REPAIR · WORK IN PROGRESS</div>
+      <h1>Where should we<br><span>start?</span></h1>
+      <p>Choose the desk that matches your job. Riders send requests through the customer portal; the shop coordinator keeps the queue moving.</p>
+      <div class="hero-doodle" aria-hidden="true"><span class="sun">✦</span><div class="bike">🚲</div><span class="burst">RING<br>RING!</span></div>
+    </section>
+    <section class="role-choice" aria-label="Choose a workspace">
+      <article class="role-card"><div><div class="panel-kicker">01 · RIDER</div><h2>Customer portal</h2><p>Create an account, log in, and send a new repair ticket. You will only see requests connected to your account.</p></div><a href="app.html">Enter customer desk <span aria-hidden="true">→</span></a></article>
+      <article class="role-card"><div><div class="panel-kicker">02 · SHOP TEAM</div><h2>Coordinator desk</h2><p>Review every ticket, flag follow-ups, and move repairs from pending to accepted or completed.</p></div><a href="admin.html">Enter coordinator desk <span aria-hidden="true">→</span></a></article>
+    </section>
+    <p class="role-note">Customer accounts and sample tickets stay in this browser while the prototype is in progress.</p>
+  </main>
+  <footer><span>Bench &amp; Bolt · interactive work in progress</span><a href="record.html#checks">See the checks →</a></footer>
+</body>
+</html>
